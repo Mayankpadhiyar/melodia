@@ -11,8 +11,6 @@ import { selectCartIsOpen } from "../../features/cart/slice";
 import { useScrollLock } from "../../hooks";
 
 const Layout = () => {
-  const cartOpen = useSelector(selectCartIsOpen);
-  useScrollLock(cartOpen);
 
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-dark-bg transition-colors duration-300">

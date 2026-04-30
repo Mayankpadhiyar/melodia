@@ -28,11 +28,13 @@ const CartDrawer = () => {
 
   const handleCheckout = useCallback(() => {
     dispatch(closeCart());
-    if (!isAuthenticated) {
-      navigate("/login", { state: { from: { pathname: "/checkout" } } });
-    } else {
-      navigate("/checkout");
-    }
+    setTimeout(() => {
+      if (!isAuthenticated) {
+        navigate("/login", { state: { from: { pathname: "/checkout" } } });
+      } else {
+        navigate("/checkout");
+      }
+    }, 10);
   }, [dispatch, isAuthenticated, navigate]);
 
   const shippingRemaining = FREE_SHIPPING_THRESHOLD - totals.subtotal;
@@ -40,24 +42,24 @@ const CartDrawer = () => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => dispatch(closeCart())}
-            className="fixed inset-0 bg-black/60 z-[100] backdrop-blur-sm"
-          />
-
-          {/* Drawer */}
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-dark-surface z-[101] flex flex-col shadow-2xl"
-          >
+        <motion.div
+          key="cart-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => dispatch(closeCart())}
+          className="fixed inset-0 bg-black/60 z-[100] backdrop-blur-sm"
+        />
+      )}
+      {isOpen && (
+        <motion.div
+          key="cart-drawer"
+          initial={{ x: "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "100%" }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-dark-surface z-[101] flex flex-col shadow-2xl"
+        >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 dark:border-dark-border">
               <div className="flex items-center gap-3">
@@ -108,9 +110,15 @@ const CartDrawer = () => {
                   title="Your cart is empty"
                   description="Discover instruments that inspire you."
                   action={
-                    <Link to="/products" onClick={() => dispatch(closeCart())} className="btn-primary">
+                    <button 
+                      onClick={() => {
+                        dispatch(closeCart());
+                        setTimeout(() => navigate("/products"), 10);
+                      }} 
+                      className="btn-primary"
+                    >
                       Shop Now
-                    </Link>
+                    </button>
                   }
                 />
               ) : (
@@ -141,7 +149,7 @@ const CartDrawer = () => {
                     </span>
                   </div>
                   <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                    <span>Tax (8%)</span>
+                    <span>Tax (18%)</span>
                     <span>{formatPrice(totals.tax)}</span>
                   </div>
                   <div className="flex justify-between font-bold text-gray-900 dark:text-white text-base pt-2 border-t border-gray-100 dark:border-dark-border">
@@ -155,7 +163,9 @@ const CartDrawer = () => {
                 <button
                   onClick={() => {
                     dispatch(closeCart());
-                    navigate("/cart");
+                    setTimeout(() => {
+                      navigate("/cart");
+                    }, 10);
                   }}
                   className="w-full text-center text-sm text-gray-500 hover:text-brand-500 transition-colors font-medium py-2"
                 >
@@ -164,13 +174,16 @@ const CartDrawer = () => {
               </div>
             )}
           </motion.div>
-        </>
       )}
     </AnimatePresence>
   );
 };
 
-const CartItem = ({ item, onRemove, onIncrement, onDecrement }) => (
+const CartItem = ({ item, onRemove, onIncrement, onDecrement }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  return (
   <motion.div
     layout
     initial={{ opacity: 0, x: 20 }}
@@ -187,9 +200,15 @@ const CartItem = ({ item, onRemove, onIncrement, onDecrement }) => (
       />
     </div>
     <div className="flex-1 min-w-0">
-      <Link to={`/products/${item.id}`} className="text-sm font-medium text-gray-900 dark:text-white hover:text-brand-500 line-clamp-2 block">
+      <button 
+        onClick={() => {
+          dispatch(closeCart());
+          setTimeout(() => navigate(`/products/${item.id}`), 10);
+        }}
+        className="text-sm font-medium text-gray-900 dark:text-white hover:text-brand-500 line-clamp-2 block text-left w-full"
+      >
         {item.name}
-      </Link>
+      </button>
       <p className="text-xs text-gray-400 mt-0.5">{item.brand}</p>
       <div className="flex items-center justify-between mt-2">
         <div className="flex items-center border border-gray-200 dark:border-dark-border rounded-lg overflow-hidden text-sm">
@@ -214,6 +233,7 @@ const CartItem = ({ item, onRemove, onIncrement, onDecrement }) => (
       </div>
     </div>
   </motion.div>
-);
+  );
+};
 
 export default CartDrawer;

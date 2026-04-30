@@ -91,7 +91,7 @@ const OrderConfirmationPage = () => {
             <div className="space-y-2 text-sm border-t border-gray-100 dark:border-dark-border pt-4">
               <div className="flex justify-between text-gray-500"><span>Subtotal</span><span>{formatPrice(order.totals.subtotal)}</span></div>
               <div className="flex justify-between text-gray-500"><span>Shipping</span><span>{order.totals.shipping === 0 ? "FREE" : formatPrice(order.totals.shipping)}</span></div>
-              <div className="flex justify-between text-gray-500"><span>Tax</span><span>{formatPrice(order.totals.tax)}</span></div>
+              <div className="flex justify-between text-gray-500"><span>Tax (18%)</span><span>{formatPrice(order.totals.tax)}</span></div>
               <div className="flex justify-between font-bold text-gray-900 dark:text-white text-base pt-2 border-t border-gray-100 dark:border-dark-border">
                 <span>Total Paid</span><span>{formatPrice(order.totals.total)}</span>
               </div>

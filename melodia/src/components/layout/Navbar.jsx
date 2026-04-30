@@ -2,7 +2,7 @@
 // src/components/layout/Navbar.jsx
 // ============================================================
 
-import React, { useState, useRef, useCallback } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
@@ -31,6 +31,13 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setUserMenuOpen(false);
+    setSearchOpen(false);
+    setMobileOpen(false);
+    setCategoryMenuOpen(false);
+  }, [location.pathname]);
 
   const userMenuRef = useRef(null);
   const searchRef = useRef(null);
@@ -205,14 +212,15 @@ const Navbar = () => {
               <AnimatePresence>
                 {userMenuOpen && (
                   <motion.div
+                    key="user-dropdown-menu"
                     initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute right-0 top-full mt-2 w-48 card shadow-xl py-2 overflow-hidden"
+                    className="absolute right-0 top-full mt-2 w-48 card shadow-xl py-2 overflow-hidden z-[100]"
                   >
                     {isAuthenticated ? (
-                      <>
+                      <div className="flex flex-col">
                         {isAdmin && (
                           <Link
                             to="/admin"
@@ -231,11 +239,11 @@ const Navbar = () => {
                         <hr className="my-1 border-gray-100 dark:border-dark-border" />
                         <button
                           onClick={handleLogout}
-                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10"
+                          className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 text-left"
                         >
                           🚪 Sign Out
                         </button>
-                      </>
+                      </div>
                     ) : (
                       <div className="flex flex-col p-2 gap-1">
                         <Link to="/login" onClick={() => setUserMenuOpen(false)} className="btn-primary text-sm px-4 py-2 rounded-lg w-full text-center justify-center">

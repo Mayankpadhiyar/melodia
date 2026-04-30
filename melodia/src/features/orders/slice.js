@@ -4,8 +4,12 @@
 // ============================================================
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { generateId, getEstimatedDelivery } from "../../utils";
-import { ORDER_STATUS } from "../../constants";
+import { generateId, getEstimatedDelivery, storage } from "../../utils";
+import { ORDER_STATUS, STORAGE_KEYS } from "../../constants";
+
+const loadPersistedOrders = () => {
+  return storage.get(STORAGE_KEYS.ORDERS) || [];
+};
 
 // ─── Async Thunks ─────────────────────────────────────────────────────────────
 
@@ -46,7 +50,7 @@ export const fetchOrders = createAsyncThunk(
     try {
       await new Promise((r) => setTimeout(r, 500));
       // In a real app, fetch from API filtered by userId
-      return [];
+      return loadPersistedOrders();
     } catch {
       return rejectWithValue("Failed to load orders.");
     }
@@ -58,7 +62,7 @@ export const fetchOrders = createAsyncThunk(
 const ordersSlice = createSlice({
   name: "orders",
   initialState: {
-    list: [],
+    list: loadPersistedOrders(),
     currentOrder: null,
     isLoading: false,
     isPlacing: false,
@@ -83,6 +87,7 @@ const ordersSlice = createSlice({
         state.isPlacing = false;
         state.currentOrder = action.payload;
         state.list.unshift(action.payload);
+        storage.set(STORAGE_KEYS.ORDERS, state.list);
       })
       .addCase(placeOrder.rejected, (state, action) => {
         state.isPlacing = false;

@@ -121,7 +121,7 @@ const CartPage = () => {
                       </span>
                     </div>
                     <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                      <span>Tax (8%)</span>
+                      <span>Tax (18%)</span>
                       <span>{formatPrice(totals.tax)}</span>
                     </div>
                     <div className="flex justify-between font-bold text-gray-900 dark:text-white text-base pt-3 border-t border-gray-100 dark:border-dark-border">

@@ -14,7 +14,7 @@ const Footer = () => (
           </Link>
           <p className="text-sm leading-relaxed mb-6 max-w-xs">
             Your premier destination for professional musical instruments.
-            Trusted by musicians worldwide since 2010.
+            Trusted by musicians worldwide since 2026.
           </p>
 
         </div>

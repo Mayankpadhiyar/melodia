@@ -76,10 +76,16 @@ export const useLocalStorage = (key, initialValue) => {
  * Trigger callback when clicking outside of element
  */
 export const useOnClickOutside = (ref, handler) => {
+  const savedHandler = useRef();
+
+  useEffect(() => {
+    savedHandler.current = handler;
+  }, [handler]);
+
   useEffect(() => {
     const listener = (e) => {
       if (!ref.current || ref.current.contains(e.target)) return;
-      handler(e);
+      if (savedHandler.current) savedHandler.current(e);
     };
     document.addEventListener("mousedown", listener);
     document.addEventListener("touchstart", listener);
@@ -87,7 +93,7 @@ export const useOnClickOutside = (ref, handler) => {
       document.removeEventListener("mousedown", listener);
       document.removeEventListener("touchstart", listener);
     };
-  }, [ref, handler]);
+  }, [ref]);
 };
 
 // ─── useScrollLock ────────────────────────────────────────────────────────────

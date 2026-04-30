@@ -129,12 +129,27 @@ export const restoreSession = createAsyncThunk(
 
 // ─── Slice ────────────────────────────────────────────────────────────────────
 
+const initialToken = storage.get(STORAGE_KEYS.TOKEN);
+const initialUser = storage.get(STORAGE_KEYS.USER);
+let isAuth = false;
+
+if (initialToken && initialUser) {
+  try {
+    const { exp } = JSON.parse(atob(initialToken));
+    if (Date.now() <= exp) {
+      isAuth = true;
+    }
+  } catch {
+    // Ignore invalid token
+  }
+}
+
 const authSlice = createSlice({
   name: "auth",
   initialState: {
-    user: null,
-    token: null,
-    isAuthenticated: false,
+    user: isAuth ? initialUser : null,
+    token: isAuth ? initialToken : null,
+    isAuthenticated: isAuth,
     isLoading: false,
     error: null,
     sessionRestored: false,

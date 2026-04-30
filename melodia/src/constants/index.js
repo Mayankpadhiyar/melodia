@@ -4,7 +4,7 @@
 // ============================================================
 
 export const APP_NAME = "JustSoulfulStore";
-export const TAX_RATE = 0.08; // 8%
+export const TAX_RATE = 0.18; // 18%
 export const FREE_SHIPPING_THRESHOLD = 99;
 export const SHIPPING_COST = 9.99;
 export const PRODUCTS_PER_PAGE = 12;
@@ -57,6 +57,7 @@ export const STORAGE_KEYS = {
   THEME: "justsoulfulstore_theme",
   RECENTLY_VIEWED: "justsoulfulstore_recently_viewed",
   USERS: "justsoulfulstore_stored_users",
+  ORDERS: "justsoulfulstore_orders",
 };
 
 // Order Status

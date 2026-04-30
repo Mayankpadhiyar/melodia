@@ -107,11 +107,22 @@ export const deleteProduct = createAsyncThunk(
 
 // ─── Slice ────────────────────────────────────────────────────────────────────
 
+const loadPersistedProducts = () => {
+  let products = storage.get("PRODUCTS");
+  if (!products) {
+    const custom = storage.get("CUSTOM_PRODUCTS") || [];
+    products = [...custom];
+  }
+  return products;
+};
+
+const initialProducts = loadPersistedProducts();
+
 const productsSlice = createSlice({
   name: "products",
   initialState: {
-    all: [],
-    filtered: [],
+    all: initialProducts,
+    filtered: initialProducts,
     currentProduct: null,
     isLoading: false,
     isDetailLoading: false,
@@ -126,10 +137,10 @@ const productsSlice = createSlice({
     pagination: {
       currentPage: 1,
       perPage: PRODUCTS_PER_PAGE,
-      total: 0,
-      totalPages: 1,
+      total: initialProducts.length,
+      totalPages: totalPages(initialProducts.length, PRODUCTS_PER_PAGE) || 1,
     },
-    paginated: [],
+    paginated: paginate(initialProducts, 1, PRODUCTS_PER_PAGE),
   },
   reducers: {
     setFilter: (state, action) => {

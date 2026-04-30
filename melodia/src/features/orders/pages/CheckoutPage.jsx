@@ -212,7 +212,7 @@ const CheckoutPage = () => {
                   <span>Shipping</span>
                   <span className={totals.shipping === 0 ? "text-green-500" : ""}>{totals.shipping === 0 ? "FREE" : formatPrice(totals.shipping)}</span>
                 </div>
-                <div className="flex justify-between text-gray-500"><span>Tax</span><span>{formatPrice(totals.tax)}</span></div>
+                <div className="flex justify-between text-gray-500"><span>Tax (18%)</span><span>{formatPrice(totals.tax)}</span></div>
                 <div className="flex justify-between font-bold text-gray-900 dark:text-white text-base pt-2 border-t border-gray-100 dark:border-dark-border">
                   <span>Total</span><span>{formatPrice(totals.total)}</span>
                 </div>
